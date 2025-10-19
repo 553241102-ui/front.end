@@ -1,0 +1,275 @@
+/* style.css - NEUMORPHISM UI & KOMPLEKSITAS TINGGI */
+
+/* --- GENERAL STYLES & PALET WARNA (SOFT) --- */
+:root {
+  --color-main-bg: #e0e5ec; /* Warna latar belakang Neumorphism */
+  --color-primary: #3498db; /* Biru Cerah */
+  --color-accent: #f39c12; /* Oranye/Kuning Aksen */
+  --color-success: #2ecc71;
+  --color-danger: #e74c3c;
+  --color-text: #4a4a4a;
+  --color-text-light: #7f8c8d;
+  
+  /* Shadow Neumorphism */
+  --shadow-light: -3px -3px 7px #ffffff, 3px 3px 7px #afb2b5;
+  --shadow-inset: inset 2px 2px 5px #afb2b5, inset -2px -2px 5px #ffffff;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  /* Transisi halus untuk semua properti yang diubah */
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background-color: var(--color-main-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  padding-bottom: 50px;
+}
+
+/* --- HEADER --- */
+header {
+  background-color: var(--color-main-bg);
+  padding: 2.5rem 0;
+  text-align: center;
+  /* Garis batas Neumorphic */
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1); 
+}
+
+header h1 {
+  font-weight: 700;
+  font-size: 2.2rem;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+header p {
+    color: var(--color-text-light);
+}
+
+/* --- MAIN LAYOUT (Grid Kompleks) --- */
+main {
+  max-width: 1300px;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+  display: grid;
+  gap: 2rem;
+  /* Layout Grid untuk Form, Search, dan Bookshelf */
+  grid-template-areas: 
+    "form search"
+    "bookshelf bookshelf";
+  grid-template-columns: 1fr 1fr;
+}
+
+.add-book-section { grid-area: form; }
+.search-section { grid-area: search; }
+.bookshelf-container { 
+  grid-area: bookshelf; 
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* --- NEUMORPHIC CARD STYLES --- */
+.neumorphic-card {
+  background-color: var(--color-main-bg);
+  padding: 2rem;
+  border-radius: 20px;
+  /* Shadow Neumorphism utama */
+  box-shadow: var(--shadow-light); 
+}
+
+section h2 {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding-bottom: 0.8rem;
+}
+section h2 i {
+    margin-right: 10px;
+}
+
+/* --- FORM & INPUT STYLES (INSET NEUMORPHISM) --- */
+.input-group {
+  margin-bottom: 1.5rem;
+}
+
+.input-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  color: var(--color-text);
+}
+.input-group label i {
+    color: var(--color-primary);
+    margin-right: 8px;
+}
+
+.input-group input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--color-main-bg);
+  font-size: 1rem;
+  color: var(--color-text);
+  /* Efek Neumorphism saat normal (INSET ringan) */
+  box-shadow: var(--shadow-inset);
+}
+
+.input-group input:focus {
+  outline: none;
+  /* Intensifkan INSET saat fokus */
+  box-shadow: inset 3px 3px 7px #afb2b5, inset -3px -3px 7px #ffffff;
+}
+
+/* Checkbox Style */
+.checkbox-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-left: 10px;
+    cursor: pointer;
+    accent-color: var(--color-success);
+}
+
+/* --- NEUMORPHIC BUTTONS --- */
+.neumorphic-btn {
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 1rem 1.5rem;
+  box-shadow: var(--shadow-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.neumorphic-btn i {
+    margin-right: 8px;
+}
+
+.neumorphic-btn.primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.neumorphic-btn.accent {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.neumorphic-btn:hover {
+  /* Sedikit menonjol saat hover */
+  transform: translateY(-2px);
+  box-shadow: -5px -5px 10px #ffffff, 5px 5px 10px #afb2b5;
+}
+
+.neumorphic-btn:active {
+  /* Efek tekan ke dalam (INSET) */
+  box-shadow: var(--shadow-inset);
+  transform: translateY(1px);
+}
+
+#bookFormSubmit {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+/* --- BOOK LIST LAYOUT (Grid) --- */
+.book-list {
+  display: grid;
+  /* 3 Kolom di layar besar */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+  gap: 1.5rem;
+  padding-top: 1rem;
+}
+
+/* --- BOOK ITEM STYLES (Soft Card) --- */
+[data-testid="bookItem"] {
+  padding: 1.5rem;
+  border-radius: 15px;
+  background-color: var(--color-main-bg);
+  /* Menggunakan shadow neumorphism yang berbeda untuk item buku */
+  box-shadow: var(--shadow-light); 
+  border-left: 5px solid var(--color-primary);
+  position: relative;
+}
+
+[data-testid="bookItem"]:hover {
+  border-left-color: var(--color-accent);
+  box-shadow: -5px -5px 10px #ffffff, 5px 5px 10px #afb2b5;
+}
+
+[data-testid="bookItemTitle"] {
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+  font-size: 1.4rem;
+}
+
+[data-testid="bookItemAuthor"], [data-testid="bookItemYear"] {
+  font-size: 0.95rem;
+  color: var(--color-text-light);
+  margin-bottom: 0.4rem;
+}
+
+[data-testid="bookItem"] > div {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap; 
+}
+
+/* Styling Tombol Aksi per Buku */
+[data-testid="bookItem"] button {
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+[data-testid="bookItemIsCompleteButton"] {
+  background-color: var(--color-success); 
+  color: white;
+  flex-grow: 1;
+}
+
+[data-testid="bookItemDeleteButton"] {
+  background-color: var(--color-danger);
+  color: white;
+}
+
+.bookshelf-section.complete [data-testid="bookItemIsCompleteButton"] {
+  background-color: var(--color-text-light); /* Abu-abu untuk 'Unread' */
+}
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 991px) {
+  main {
+    grid-template-columns: 1fr; /* Satu kolom untuk semua */
+    grid-template-areas: 
+      "form" 
+      "search" 
+      "bookshelf";
+  }
+}
+
+@media (max-width: 600px) {
+  .search-section form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search-section button {
+    margin-top: 0.5rem;
+    width: 100%;
+  }
+  .book-list {
+    grid-template-columns: 1fr; /* Hanya 1 kolom di HP */
+  }
+}

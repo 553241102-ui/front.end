@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📚 Digital Bookshelf - Neumorphic UI</title>
+
+    <link rel="stylesheet" href="style.css" /> 
+    
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1><i class="fas fa-book-reader"></i> My Bookshelf App</h1>
+      <p>Organize your reading journey with Neumorphism UI.</p>
+    </header>
+
+    <main>
+      <section class="add-book-section neumorphic-card">
+        <h2><i class="fas fa-plus-circle"></i> Tambah Buku Baru</h2>
+        <form id="bookForm" data-testid="bookForm">
+          <div class="input-group">
+            <label for="bookFormTitle"><i class="fas fa-heading"></i> Judul</label>
+            <input id="bookFormTitle" type="text" required data-testid="bookFormTitleInput" placeholder="Contoh: Seni Berbicara di Depan Umum" />
+          </div>
+          <div class="input-group">
+            <label for="bookFormAuthor"><i class="fas fa-user-edit"></i> Penulis</label>
+            <input id="bookFormAuthor" type="text" required data-testid="bookFormAuthorInput" placeholder="Contoh: Dale Carnegie" />
+          </div>
+          <div class="input-group">
+            <label for="bookFormYear"><i class="fas fa-calendar-alt"></i> Tahun</label>
+            <input id="bookFormYear" type="number" required data-testid="bookFormYearInput" placeholder="Contoh: 2021" min="1000" max="2099" />
+          </div>
+          <div class="input-group checkbox-group">
+            <label for="bookFormIsComplete">Selesai dibaca</label>
+            <input
+              id="bookFormIsComplete"
+              type="checkbox"
+              data-testid="bookFormIsCompleteCheckbox"
+            />
+          </div>
+          <button id="bookFormSubmit" type="submit" data-testid="bookFormSubmitButton" class="neumorphic-btn primary">
+            <i class="fas fa-save"></i> Masukkan Buku ke rak <span>Belum selesai dibaca</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="search-section neumorphic-card">
+        <h2><i class="fas fa-search"></i> Cari Buku</h2>
+        <form id="searchBook" data-testid="searchBookForm">
+          <div class="input-group">
+             <label for="searchBookTitle">Judul</label>
+             <input id="searchBookTitle" type="text" data-testid="searchBookFormTitleInput" placeholder="Ketik sebagian judul buku..." />
+          </div>
+          <button id="searchSubmit" type="submit" data-testid="searchBookFormSubmitButton" class="neumorphic-btn accent">
+            <i class="fas fa-search"></i> Cari
+          </button>
+        </form>
+      </section>
+      
+      <div class="bookshelf-container"> 
+        <section class="bookshelf-section incomplete neumorphic-card">
+          <h2><i class="fas fa-hourglass-half"></i> Belum selesai dibaca</h2>
+          <div id="incompleteBookList" class="book-list" data-testid="incompleteBookList">
+            </div>
+        </section>
+  
+        <section class="bookshelf-section complete neumorphic-card">
+          <h2><i class="fas fa-check-circle"></i> Selesai dibaca</h2>
+          <div id="completeBookList" class="book-list" data-testid="completeBookList">
+            </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
